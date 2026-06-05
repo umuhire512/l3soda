@@ -1,8 +1,1069 @@
-<html>
-  <head>
-    <title>hhhhhh</title>
-  </head>
-  <body>
-    <h1>ash ley</h1>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASPADE Ngororero - Academic Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    :root{--bg:#0b0b12;--bg2:#13131e;--bg3:#1c1c2a;--accent:#c9a84c;--accent-dim:#7a6a3e;--text:#e2e0ee;--text2:#8a8a9e;--text3:#555568;--border:#222236;--card-bg:#13131e;--shadow:0 4px 24px rgba(0,0,0,0.5)}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+    /* Navbar */
+    nav{position:fixed;top:0;width:100%;background:rgba(11,11,18,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:1000;padding:0.7rem 0}
+    nav .container{display:flex;align-items:center;justify-content:space-between}
+    nav .logo{font-weight:800;color:var(--accent);font-size:1rem;letter-spacing:0.05em;cursor:pointer}
+    nav .logo span{color:var(--accent-dim)}
+    .nav-right{display:flex;align-items:center;gap:1rem}
+    .nav-right a,.nav-right button{font-size:0.82rem;font-weight:500;color:var(--text2);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;padding:0.4rem 0.8rem;border-radius:6px;transition:all 0.3s}
+    .nav-right a:hover,.nav-right button:hover{color:var(--accent);background:rgba(201,168,76,0.08)}
+
+    /* App wrapper */
+    #app{display:none}
+    #app.active{display:block}
+    #landing{display:block}
+    #landing.hidden{display:none}
+
+    /* Sidebar layout */
+    .app-layout{display:flex;padding-top:56px;min-height:100vh}
+    .sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--border);padding:1.2rem 0;flex-shrink:0;position:fixed;top:56px;bottom:0;overflow-y:auto;z-index:100}
+    .sidebar::-webkit-scrollbar{width:4px}
+    .sidebar::-webkit-scrollbar-thumb{background:var(--text3);border-radius:2px}
+    .sidebar .user-info{padding:0.8rem 1.2rem 1rem;border-bottom:1px solid var(--border);margin-bottom:0.5rem}
+    .sidebar .user-info .name{font-size:0.85rem;font-weight:600;color:var(--text)}
+    .sidebar .user-info .role{font-size:0.72rem;color:var(--accent);margin-top:2px}
+    .sidebar .menu-item{display:flex;align-items:center;gap:0.7rem;padding:0.65rem 1.2rem;color:var(--text2);font-size:0.82rem;cursor:pointer;transition:all 0.25s;border-left:3px solid transparent}
+    .sidebar .menu-item:hover{background:rgba(201,168,76,0.06);color:var(--text)}
+    .sidebar .menu-item.active{background:rgba(201,168,76,0.08);color:var(--accent);border-left-color:var(--accent)}
+    .sidebar .menu-item .icon{width:18px;text-align:center;font-size:0.9rem}
+    .main-content{margin-left:230px;flex:1;padding:1.5rem 2rem 3rem;min-height:100vh}
+
+    /* Hero / Landing */
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 4rem;background:var(--bg);position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,0.04) 0%,transparent 70%);pointer-events:none}
+    .hero-content{position:relative;z-index:1}
+    .hero-badge{width:80px;height:80px;margin:0 auto 1.2rem;background:var(--bg3);border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--accent);box-shadow:0 4px 30px rgba(201,168,76,0.15)}
+    .hero h1{font-size:2.5rem;font-weight:800;color:var(--text);letter-spacing:0.08em}
+    .hero h1 span{color:var(--accent)}
+    .hero p{font-size:1rem;color:var(--text2);margin:1rem 0 2rem;max-width:550px;margin-left:auto;margin-right:auto}
+    .hero-btns{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap}
+    .btn{padding:0.7rem 1.8rem;border-radius:8px;font-weight:600;font-size:0.85rem;transition:all 0.2s;cursor:pointer;border:none;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:0.5rem}
+    .btn-primary{background:var(--accent);color:var(--bg);border:1px solid var(--accent)}
+    .btn-primary:hover{background:#b89838;box-shadow:0 4px 20px rgba(201,168,76,0.25)}
+    .btn-secondary{background:transparent;color:var(--accent);border:1px solid var(--border)}
+    .btn-secondary:hover{border-color:var(--accent);background:rgba(201,168,76,0.06)}
+    .btn-sm{padding:0.4rem 1rem;font-size:0.78rem}
+    .btn-danger{background:rgba(220,50,50,0.15);color:#ff6b6b;border:1px solid rgba(220,50,50,0.3)}
+    .btn-danger:hover{background:rgba(220,50,50,0.25)}
+
+    /* Page header */
+    .page-header{margin-bottom:1.5rem}
+    .page-header h2{font-size:1.4rem;color:var(--accent);font-weight:700}
+    .page-header p{color:var(--text3);font-size:0.85rem;margin-top:0.3rem}
+
+    /* Cards */
+    .card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.2rem;transition:all 0.2s}
+    .card:hover{border-color:rgba(201,168,76,0.2)}
+    .card h3{color:var(--accent);font-size:0.95rem;margin-bottom:0.5rem}
+    .card p{color:var(--text2);font-size:0.82rem}
+    .card .label{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.3rem}
+
+    /* Grids */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+
+    /* Stat cards */
+    .stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center}
+    .stat-card .num{font-size:1.8rem;font-weight:800;color:var(--accent)}
+    .stat-card .label{font-size:0.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-top:0.3rem}
+
+    /* Tables */
+    .table-wrap{overflow-x:auto;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:0}
+    table{width:100%;border-collapse:collapse;font-size:0.82rem}
+    th{text-align:left;padding:0.8rem 1rem;color:var(--accent);font-weight:600;border-bottom:1px solid var(--border);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em}
+    td{padding:0.7rem 1rem;color:var(--text2);border-bottom:1px solid var(--border)}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(255,255,255,0.02)}
+    .badge{display:inline-block;padding:0.15rem 0.5rem;border-radius:12px;font-size:0.7rem;font-weight:500}
+    .badge-green{background:rgba(75,200,100,0.15);color:#4bc864}
+    .badge-yellow{background:rgba(201,168,76,0.15);color:var(--accent)}
+    .badge-red{background:rgba(220,50,50,0.15);color:#ff6b6b}
+    .badge-blue{background:rgba(50,130,220,0.15);color:#5b8def}
+
+    /* Forms */
+    .form-group{margin-bottom:1rem}
+    .form-group label{display:block;font-size:0.78rem;color:var(--accent);margin-bottom:0.3rem;font-weight:600}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:0.6rem 0.8rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:6px;color:var(--text);font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;transition:all 0.2s}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,168,76,0.08);background:var(--bg3)}
+    .form-group textarea{height:80px;resize:vertical}
+
+    /* Modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem}
+    .modal-overlay.active{display:flex}
+    .modal{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.5rem;width:100%;max-width:480px;max-height:85vh;overflow-y:auto}
+    .modal h3{color:var(--accent);font-size:1.1rem;margin-bottom:1rem}
+    .modal .close{float:right;background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer;padding:0.2rem}
+
+    /* Chat / AI */
+    .chat-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;height:350px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:0.8rem}
+    .chat-box::-webkit-scrollbar{width:4px}
+    .chat-box::-webkit-scrollbar-thumb{background:var(--text3);border-radius:2px}
+    .chat-msg{max-width:80%;padding:0.6rem 0.9rem;border-radius:8px;font-size:0.82rem;line-height:1.4}
+    .chat-msg.bot{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.12);color:var(--text2);align-self:flex-start}
+    .chat-msg.user{background:var(--accent);color:var(--bg);align-self:flex-end}
+    .chat-input{display:flex;gap:0.5rem}
+    .chat-input input{flex:1;padding:0.6rem 0.8rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:6px;color:var(--text);font-size:0.85rem;font-family:'Inter',sans-serif;outline:none}
+    .chat-input input:focus{border-color:var(--accent)}
+    .chat-input button{padding:0.6rem 1.2rem;background:var(--accent);color:var(--bg);border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:0.82rem}
+
+    /* Tab system for within pages */
+    .sub-tabs{display:flex;gap:0.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+    .sub-tab{padding:0.4rem 1rem;border-radius:6px;font-size:0.78rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.2s;font-family:'Inter',sans-serif}
+    .sub-tab.active{background:rgba(201,168,76,0.1);border-color:var(--accent);color:var(--accent)}
+    .sub-tab:hover:not(.active){border-color:rgba(201,168,76,0.3);color:var(--text2)}
+
+    /* Book cards */
+    .book-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1rem;transition:all 0.2s;cursor:pointer}
+    .book-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+    .book-card .book-cover{width:100%;height:140px;background:var(--bg2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:0.6rem;border:1px solid var(--border)}
+    .book-card h4{font-size:0.82rem;color:var(--text);font-weight:600}
+    .book-card .meta{font-size:0.7rem;color:var(--text3);margin-top:0.2rem}
+    .book-card .actions{margin-top:0.5rem;display:flex;gap:0.4rem}
+
+    /* PDF Viewer Modal */
+    .pdf-viewer-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:3000;display:none;flex-direction:column;padding:0}
+    .pdf-viewer-overlay.active{display:flex}
+    .pdf-viewer-overlay .toolbar{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1rem;background:var(--bg);border-bottom:1px solid var(--border)}
+    .pdf-viewer-overlay .toolbar h3{font-size:0.9rem;color:var(--accent)}
+    .pdf-viewer-overlay .toolbar button{background:none;border:1px solid var(--border);color:var(--text2);padding:0.3rem 0.8rem;border-radius:5px;cursor:pointer;font-size:0.78rem;transition:all 0.2s;font-family:'Inter',sans-serif}
+    .pdf-viewer-overlay .toolbar button:hover{color:var(--accent);border-color:var(--accent)}
+    .pdf-viewer-overlay iframe{flex:1;width:100%;background:#fff}
+    .level-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem}
+    .level-tab{padding:0.35rem 0.9rem;border-radius:6px;font-size:0.75rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.2s;font-family:'Inter',sans-serif}
+    .level-tab.active{background:rgba(201,168,76,0.1);border-color:var(--accent);color:var(--accent)}
+    .level-tab:hover:not(.active){border-color:rgba(201,168,76,0.3)}
+
+    /* Toggle sections */
+    .tab-content{display:none}
+    .tab-content.active{display:block}
+
+    /* Login Modal */
+    .login-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:420px;margin:2rem auto;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+    .login-card .tabs{display:flex;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:1.5rem;border:1px solid var(--border)}
+    .login-card .tabs button{flex:1;padding:0.6rem;border:none;background:transparent;color:var(--text3);font-size:0.82rem;font-weight:600;cursor:pointer;border-radius:6px;transition:all 0.2s;font-family:'Inter',sans-serif}
+    .login-card .tabs button.active{background:var(--accent);color:var(--bg)}
+
+    /* Course / assignment items */
+    .list-item{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 0;border-bottom:1px solid var(--border)}
+    .list-item:last-child{border-bottom:none}
+    .list-item .info h4{font-size:0.85rem;color:var(--text);font-weight:600}
+    .list-item .info p{font-size:0.75rem;color:var(--text3);margin-top:2px}
+
+    /* Research cards */
+    .research-card{padding:1.2rem;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;transition:all 0.2s}
+    .research-card:hover{border-color:rgba(201,168,76,0.2)}
+    .research-card h4{color:var(--accent);font-size:0.9rem}
+    .research-card .meta{font-size:0.72rem;color:var(--text3);margin:0.3rem 0 0.5rem}
+    .research-card p{font-size:0.8rem;color:var(--text2)}
+
+    /* Responsive */
+    @media(max-width:768px){
+      .sidebar{width:200px;transform:translateX(-100%);transition:transform 0.3s}
+      .sidebar.open{transform:translateX(0)}
+      .main-content{margin-left:0;padding:1rem}
+      .grid-2{grid-template-columns:1fr}
+      nav .logo{font-size:0.85rem}
+      .hero h1{font-size:1.6rem}
+      .app-layout{padding-top:52px}
+      .sidebar{top:52px}
+    }
+    @media(max-width:480px){
+      .hero h1{font-size:1.3rem}
+      .hero-btns{flex-direction:column;align-items:center}
+      .grid-3,.grid-4{grid-template-columns:1fr}
+      .stat-card .num{font-size:1.4rem}
+    }
+
+    /* Mobile hamburger for sidebar */
+    .menu-toggle{display:none;background:none;border:none;color:var(--text2);font-size:1.3rem;cursor:pointer;padding:0.2rem}
+    @media(max-width:768px){
+      .menu-toggle{display:block}
+    }
+
+    /* Misc */
+    .empty-state{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
+    .empty-state .icon{font-size:2.5rem;margin-bottom:0.8rem;opacity:0.5}
+    .empty-state p{font-size:0.85rem}
+    .flex-between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem}
+    .mt-1{margin-top:0.8rem}
+    .mb-1{margin-bottom:0.8rem}
+    .gap-1{gap:0.8rem}
+    .fw-600{font-weight:600}
+    .text-gold{color:var(--accent)}
+    .text-muted{color:var(--text3);font-size:0.8rem}
+    .text-sm{font-size:0.78rem}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <div class="logo" onclick="goHome()">ASPADE<span>.</span>portal</div>
+      <div class="nav-right" id="navRight">
+        <a href="#" id="navLogin" onclick="showLogin()">Sign In</a>
+        <button id="navDashboard" style="display:none" onclick="showDashboard()">Dashboard</button>
+        <button id="navLogout" style="display:none" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============= LANDING PAGE ============= -->
+  <div id="landing">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">AN</div>
+        <h1>ASPADE <span>NGORORERO</span></h1>
+        <p>Academic Portal — Access courses, assignments, results, research, and more. Empowering students and faculty with digital tools for excellence.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="showLogin()">Student / Staff Login</button>
+          <button class="btn btn-secondary" onclick="showLogin()">Create Account</button>
+        </div>
+          <div style="margin-top:2.5rem;display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;">
+            <div style="text-align:center"><div style="font-size:1.6rem;font-weight:800;color:var(--accent)">500+</div><div style="font-size:0.72rem;color:var(--text3);text-transform:uppercase">Students</div></div>
+            <div style="text-align:center"><div style="font-size:1.6rem;font-weight:800;color:var(--accent)">50+</div><div style="font-size:0.72rem;color:var(--text3);text-transform:uppercase">Courses</div></div>
+            <div style="text-align:center"><div style="font-size:1.6rem;font-weight:800;color:var(--accent)">100%</div><div style="font-size:0.72rem;color:var(--text3);text-transform:uppercase">Digital</div></div>
+          </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============= LOGIN MODAL ============= -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="login-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+        <div style="font-size:1.1rem;font-weight:700;color:var(--accent)">Welcome</div>
+        <button onclick="closeLogin()" style="background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer">&times;</button>
+      </div>
+      <div class="tabs">
+        <button class="active" data-tab="loginTab" onclick="switchLoginTab('loginTab')">Sign In</button>
+        <button data-tab="signupTab" onclick="switchLoginTab('signupTab')">Register</button>
+      </div>
+      <div id="loginTab">
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@school.rw" required></div>
+          <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" required></div>
+          <div class="flex-between" style="margin-bottom:1rem">
+            <label style="font-size:0.78rem;color:var(--text3);display:flex;align-items:center;gap:0.4rem">
+              <input type="checkbox" checked style="accent-color:var(--accent)"> Remember me
+            </label>
+            <a href="#" style="font-size:0.75rem">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign In</button>
+        </form>
+        <div style="margin:1rem 0;text-align:center;font-size:0.75rem;color:var(--text3)">Demo: student@aspade.rw / password123</div>
+      </div>
+      <div id="signupTab" style="display:none">
+        <form onsubmit="handleSignup(event)">
+          <div class="grid-2" style="gap:0.8rem">
+            <div class="form-group"><label>First Name</label><input type="text" id="regFirst" required></div>
+            <div class="form-group"><label>Last Name</label><input type="text" id="regLast" required></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="you@school.rw" required></div>
+          <div class="form-group"><label>Password (min 6 chars)</label><input type="password" id="regPass" minlength="6" required></div>
+          <div class="form-group"><label>Role</label>
+            <select id="regRole">
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="staff">Staff</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============= APP (POST-LOGIN) ============= -->
+  <div id="app">
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <div class="user-info">
+          <div class="name" id="sidebarName">Student User</div>
+          <div class="role" id="sidebarRole">Student</div>
+        </div>
+        <div class="menu-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="icon">📊</span> Dashboard</div>
+        <div class="menu-item" data-page="courses" onclick="navigate('courses')"><span class="icon">📚</span> My Courses</div>
+        <div class="menu-item" data-page="assignments" onclick="navigate('assignments')"><span class="icon">📝</span> Assignments</div>
+        <div class="menu-item" data-page="results" onclick="navigate('results')"><span class="icon">📈</span> Results</div>
+        <div class="menu-item" data-page="timetable" onclick="navigate('timetable')"><span class="icon">📅</span> Timetable</div>
+        <div class="menu-item" data-page="attendance" onclick="navigate('attendance')"><span class="icon">✅</span> Attendance</div>
+        <div class="menu-item" data-page="materials" onclick="navigate('materials')"><span class="icon">📖</span> Study Materials</div>
+        <div class="menu-item" data-page="quizzes" onclick="navigate('quizzes')"><span class="icon">🧪</span> Quizzes</div>
+        <div class="menu-item" data-page="forums" onclick="navigate('forums')"><span class="icon">💬</span> Discussion</div>
+        <div class="menu-item" data-page="research" onclick="navigate('research')"><span class="icon">🔬</span> Research Hub</div>
+        <div class="menu-item" data-page="careers" onclick="navigate('careers')"><span class="icon">💼</span> Career Portal</div>
+        <div class="menu-item" data-page="ai" onclick="navigate('ai')"><span class="icon">🤖</span> AI Assistant</div>
+        <div class="menu-item" data-page="reblibrary" onclick="navigate('reblibrary')"><span class="icon">📚</span> REB Library</div>
+        <div class="menu-item" data-page="admin" onclick="navigate('admin')"><span class="icon">⚙️</span> Administration</div>
+      </div>
+
+      <!-- Main content -->
+      <div class="main-content" id="mainContent">
+        <!-- DASHBOARD -->
+        <div class="tab-content active" id="page-dashboard">
+          <div class="page-header"><h2>Dashboard</h2><p>Welcome back! Here's your academic overview.</p></div>
+          <div class="grid-4" id="dashStats"></div>
+          <div class="grid-2 mt-1">
+            <div class="card"><h3>📌 Recent Announcements</h3><div id="announcementsList"></div></div>
+            <div class="card"><h3>📋 Upcoming Deadlines</h3><div id="deadlinesList"></div></div>
+          </div>
+          <div class="card mt-1"><h3>📊 Current Courses</h3><div id="dashCourses"></div></div>
+        </div>
+
+        <!-- COURSES -->
+        <div class="tab-content" id="page-courses">
+          <div class="page-header flex-between"><div><h2>My Courses</h2><p>Manage and view your enrolled courses.</p></div><button class="btn btn-primary btn-sm" onclick="alert('Course enrollment form would open here.')">+ Enroll</button></div>
+          <div class="grid-3" id="coursesList"></div>
+        </div>
+
+        <!-- ASSIGNMENTS -->
+        <div class="tab-content" id="page-assignments">
+          <div class="page-header"><h2>Assignments</h2><p>View and submit your assignments.</p></div>
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-atab="pending" onclick="switchAssignmentTab('pending')">Pending</button>
+            <button class="sub-tab" data-atab="submitted" onclick="switchAssignmentTab('submitted')">Submitted</button>
+            <button class="sub-tab" data-atab="grades" onclick="switchAssignmentTab('grades')">Graded</button>
+          </div>
+          <div id="assignmentsList"></div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="tab-content" id="page-results">
+          <div class="page-header"><h2>Results Portal</h2><p>Check your academic performance and transcripts.</p></div>
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-rtab="current" onclick="switchResultTab('current')">Current Term</button>
+            <button class="sub-tab" data-rtab="history" onclick="switchResultTab('history')">History</button>
+          </div>
+          <div id="resultsList"></div>
+        </div>
+
+        <!-- TIMETABLE -->
+        <div class="tab-content" id="page-timetable">
+          <div class="page-header"><h2>Class Timetable</h2><p>Your weekly schedule.</p></div>
+          <div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Teacher</th><th>Room</th></tr></thead><tbody id="timetableBody"></tbody></table></div>
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div class="tab-content" id="page-attendance">
+          <div class="page-header"><h2>Attendance</h2><p>Track your class attendance records.</p></div>
+          <div class="grid-4" id="attStats"></div>
+          <div class="table-wrap mt-1"><table><thead><tr><th>Date</th><th>Course</th><th>Status</th></tr></thead><tbody id="attendanceBody"></tbody></table></div>
+        </div>
+
+        <!-- MATERIALS -->
+        <div class="tab-content" id="page-materials">
+          <div class="page-header"><h2>Study Materials</h2><p>Access lecture notes, slides, and resources.</p></div>
+          <div class="sub-tabs" id="materialTabs"></div>
+          <div id="materialsList" class="grid-3 mt-1"></div>
+        </div>
+
+        <!-- QUIZZES -->
+        <div class="tab-content" id="page-quizzes">
+          <div class="page-header"><h2>Online Quizzes</h2><p>Test your knowledge with subject quizzes.</p></div>
+          <div class="grid-3" id="quizzesList"></div>
+        </div>
+
+        <!-- FORUMS -->
+        <div class="tab-content" id="page-forums">
+          <div class="page-header"><h2>Discussion Forums</h2><p>Ask questions and collaborate with peers.</p></div>
+          <div class="card" style="margin-bottom:1rem">
+            <div class="flex-between"><h3>Start a Discussion</h3></div>
+            <div class="form-group" style="margin:0.5rem 0 0"><input type="text" id="forumTitle" placeholder="Discussion title"></div>
+            <div class="form-group"><textarea id="forumBody" placeholder="What's on your mind?" style="height:60px"></textarea></div>
+            <button class="btn btn-primary btn-sm" onclick="postForum()">Post</button>
+          </div>
+          <div id="forumsList"></div>
+        </div>
+
+        <!-- RESEARCH -->
+        <div class="tab-content" id="page-research">
+          <div class="page-header flex-between"><div><h2>Research Hub</h2><p>Publications, theses, and research projects.</p></div><button class="btn btn-primary btn-sm" onclick="showResearchModal()">+ Submit Research</button></div>
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-rtab="pub" onclick="switchResearchTab('pub')">Publications</button>
+            <button class="sub-tab" data-rtab="thesis" onclick="switchResearchTab('thesis')">Theses</button>
+            <button class="sub-tab" data-rtab="projects" onclick="switchResearchTab('projects')">Projects</button>
+          </div>
+          <div id="researchList" class="grid-2 mt-1"></div>
+        </div>
+
+        <!-- CAREERS -->
+        <div class="tab-content" id="page-careers">
+          <div class="page-header"><h2>Career Portal</h2><p>Internships, jobs, and opportunities.</p></div>
+          <div class="grid-2" id="careersList"></div>
+        </div>
+
+        <!-- AI ASSISTANT -->
+        <div class="tab-content" id="page-ai">
+          <div class="page-header"><h2>AI Assistant</h2><p>Ask me anything about courses, schedules, or school info.</p></div>
+          <div class="card">
+            <div class="chat-box" id="chatBox">
+              <div class="chat-msg bot">Hello! I'm ASPADE AI Assistant. Ask me about courses, assignments, results, or anything school-related!</div>
+            </div>
+            <div class="chat-input">
+              <input type="text" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+              <button onclick="sendChat()">Ask</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- REB LIBRARY -->
+        <div class="tab-content" id="page-reblibrary">
+          <div class="page-header flex-between">
+            <div><h2>📚 REB Digital Library</h2><p>All Rwanda Education Board textbooks — Primary (P1-P6) & Secondary (S1-S6). Free to read & download.</p></div>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('rebSearch').focus()">🔍 Search Books</button>
+          </div>
+          <div class="form-group" style="max-width:400px"><input type="text" id="rebSearch" placeholder="Search by title, subject, or level..." oninput="filterRebBooks()"></div>
+          <div class="level-tabs" id="levelTabs"></div>
+          <div class="grid-3" id="rebBooksList"></div>
+        </div>
+
+        <!-- ADMIN -->
+        <div class="tab-content" id="page-admin">
+          <div class="page-header"><h2>Administration</h2><p>Fee payments, library, scholarships, documents.</p></div>
+          <div class="grid-3" id="adminCards"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Viewer -->
+  <div class="pdf-viewer-overlay" id="pdfViewer">
+    <div class="toolbar">
+      <h3 id="pdfTitle">Book Title</h3>
+      <div style="display:flex;gap:0.5rem">
+        <button id="pdfDownloadBtn">⬇ Download PDF</button>
+        <button onclick="closePdfViewer()">✕ Close</button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+  </div>
+
+  <!-- Research submit modal -->
+  <div class="modal-overlay" id="researchModal">
+    <div class="modal">
+      <button class="close" onclick="closeResearchModal()">&times;</button>
+      <h3>Submit Research</h3>
+      <form onsubmit="submitResearch(event)">
+        <div class="form-group"><label>Type</label><select id="resType"><option value="Publication">Publication</option><option value="Thesis">Thesis</option><option value="Project">Project</option></select></div>
+        <div class="form-group"><label>Title</label><input type="text" id="resTitle" required></div>
+        <div class="form-group"><label>Author(s)</label><input type="text" id="resAuthor" required></div>
+        <div class="form-group"><label>Abstract</label><textarea id="resAbstract" rows="3"></textarea></div>
+        <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ============= DATA LAYER =============
+    const APP = {
+      user: null,
+      courses: [
+        { id:1, code:'MTH101', name:'Pure Mathematics', teacher:'Mr. HAKIZIMANA', credits:4, schedule:'Mon 8:00-9:30', room:'Rm 12', grade:'A' },
+        { id:2, code:'PHY102', name:'Physics', teacher:'Ms. NIKUZE', credits:4, schedule:'Tue 10:00-11:30', room:'Lab 3', grade:'B+' },
+        { id:3, code:'CHM101', name:'Chemistry', teacher:'Ms. HASHIMWEYEZU', credits:4, schedule:'Wed 8:00-9:30', room:'Lab 1', grade:'A-' },
+        { id:4, code:'BIO101', name:'Biology', teacher:'Mr. NZAMURAMBAHO', credits:3, schedule:'Thu 9:00-10:30', room:'Rm 8', grade:'B' },
+        { id:5, code:'ENG101', name:'English Language', teacher:'Ms. UWIZEYIMANA', credits:3, schedule:'Fri 8:00-9:30', room:'Rm 5', grade:'A' },
+        { id:6, code:'ICT101', name:'Information Technology', teacher:'Mr. MUGABUFITE', credits:3, schedule:'Mon 14:00-15:30', room:'ICT Lab', grade:'A-' },
+        { id:7, code:'GEO101', name:'Geography', teacher:'Mr. RUDAHARISHEMA', credits:3, schedule:'Wed 14:00-15:30', room:'Rm 7', grade:'B+' },
+        { id:8, code:'ECO101', name:'Economics', teacher:'Ms. NYIRANDIKUBWIMANA', credits:3, schedule:'Thu 14:00-15:30', room:'Rm 10', grade:'B' }
+      ],
+      assignments: [
+        { id:1, title:'Calculus Problem Set 3', course:'MTH101', due:'2026-06-10', status:'pending', desc:'Solve problems 1-20 from Chapter 5' },
+        { id:2, title:'Newton\'s Laws Lab Report', course:'PHY102', due:'2026-06-12', status:'pending', desc:'Write a full lab report on the pendulum experiment' },
+        { id:3, title:'Organic Chemistry Worksheet', course:'CHM101', due:'2026-06-08', status:'submitted', grade:85, feedback:'Good work, review isomerism' },
+        { id:4, title:'Cell Biology Essay', course:'BIO101', due:'2026-06-15', status:'pending', desc:'2000-word essay on cell division' },
+        { id:5, title:'English Composition', course:'ENG101', due:'2026-06-05', status:'graded', grade:92, feedback:'Excellent writing! A-' },
+        { id:6, title:'Database Design Project', course:'ICT101', due:'2026-06-18', status:'pending', desc:'Design an ER diagram for school system' }
+      ],
+      announcements: [
+        { title:'End of Term Exams', body:'Term exams begin June 20. Check timetable.', date:'2026-06-01' },
+        { title:'Science Fair', body:'Annual Science Fair on June 25. All entries due June 15.', date:'2026-05-28' },
+        { title:'Library Hours', body:'Library extended hours during exam period: 7AM-8PM.', date:'2026-05-25' }
+      ],
+      forumPosts: [
+        { author:'Jean P.', title:'Math Study Group', body:'Anyone interested in forming a calculus study group?', time:'2h ago', replies:3 },
+        { author:'Marie C.', title:'Physics Help', body:'Can someone explain Newton\'s second law problems?', time:'5h ago', replies:7 }
+      ],
+      materials: {
+        Mathematics: [
+          { title:'Algebra Notes', desc:'Complete chapter on algebraic expressions', file:'algebra_notes.pdf' },
+          { title:'Calculus Slides', desc:'Derivatives and integration', file:'calculus_slides.pdf' }
+        ],
+        Physics: [
+          { title:'Mechanics Notes', desc:'Newton\'s laws and motion', file:'mechanics.pdf' },
+          { title:'Optics Lab Guide', desc:'Light, lenses, and mirrors', file:'optics_lab.pdf' }
+        ],
+        Chemistry: [
+          { title:'Periodic Table Guide', desc:'Element properties and trends', file:'periodic_table.pdf' },
+          { title:'Organic Chemistry', desc:'Hydrocarbons and functional groups', file:'organic_chem.pdf' }
+        ],
+        English: [
+          { title:'Grammar Handbook', desc:'Complete English grammar guide', file:'grammar.pdf' },
+          { title:'Essay Writing', desc:'Structure and techniques', file:'essay_writing.pdf' }
+        ],
+        ICT: [
+          { title:'Python Basics', desc:'Introduction to programming', file:'python_intro.pdf' },
+          { title:'Database Design', desc:'SQL and normalization', file:'db_design.pdf' }
+        ]
+      },
+      quizzes: [
+        { id:1, title:'Algebra Basics', course:'MTH101', questions:10, time:'15 min' },
+        { id:2, title:'Newton\'s Laws', course:'PHY102', questions:8, time:'10 min' },
+        { id:3, title:'Elements Quiz', course:'CHM101', questions:12, time:'15 min' },
+        { id:4, title:'Cell Structure', course:'BIO101', questions:10, time:'12 min' },
+        { id:5, title:'Grammar Test', course:'ENG101', questions:15, time:'20 min' }
+      ],
+      research: [
+        { type:'Publication', title:'Impact of ICT on Education in Rural Rwanda', author:'Mugabufite A., Nikuze C.', abstract:'A study on how technology adoption in Ngororero District affects learning outcomes.', year:2025 },
+        { type:'Thesis', title:'Mathematics Performance in Boarding Schools', author:'Byukusenge M.C.', abstract:'Analysis of factors affecting math performance in Ngororero District secondary schools.', year:2024 },
+        { type:'Project', title:'School Management System', author:'ICT Department', abstract:'A digital platform for managing student records, grades, and attendance.', year:2025 }
+      ],
+      careers: [
+        { title:'Junior IT Technician', company:'Rwanda ICT Chamber', location:'Kigali', type:'Internship', desc:'Assist with network and system maintenance.' },
+        { title:'Math Tutor', company:'ASPADE Ngororero', location:'Rususa', type:'Part-time', desc:'Tutor O-Level students in mathematics.' },
+        { title:'Lab Assistant', company:'REB - Ngororero', location:'Ngororero', type:'Full-time', desc:'Assist in science lab preparation and management.' }
+      ]
+    };
+
+    // ============= AUTH =============
+    function showLogin() { document.getElementById('loginModal').classList.add('active') }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('active') }
+
+    function switchLoginTab(tab) {
+      document.querySelectorAll('.login-card .tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab===tab))
+      document.getElementById('loginTab').style.display = tab==='loginTab' ? 'block' : 'none'
+      document.getElementById('signupTab').style.display = tab==='signupTab' ? 'block' : 'none'
+    }
+
+    function handleLogin(e) {
+      e.preventDefault()
+      const email = document.getElementById('loginEmail').value
+      const pass = document.getElementById('loginPass').value
+      if (pass.length < 3) { alert('Invalid credentials'); return }
+      const name = email.split('@')[0]
+      APP.user = { name: name.charAt(0).toUpperCase()+name.slice(1), email, role: email.includes('teacher') ? 'Teacher' : (email.includes('staff') ? 'Staff' : 'Student') }
+      closeLogin()
+      enterApp()
+    }
+
+    function handleSignup(e) {
+      e.preventDefault()
+      const first = document.getElementById('regFirst').value
+      const role = document.getElementById('regRole').value
+      APP.user = { name: first, email: document.getElementById('regEmail').value, role: role.charAt(0).toUpperCase()+role.slice(1) }
+      closeLogin()
+      enterApp()
+    }
+
+    function enterApp() {
+      document.getElementById('landing').classList.add('hidden')
+      document.getElementById('app').classList.add('active')
+      document.getElementById('navLogin').style.display = 'none'
+      document.getElementById('navDashboard').style.display = 'inline-block'
+      document.getElementById('navLogout').style.display = 'inline-block'
+      document.getElementById('sidebarName').textContent = APP.user.name
+      document.getElementById('sidebarRole').textContent = APP.user.role
+      navigate('dashboard')
+    }
+
+    function logout() {
+      APP.user = null
+      document.getElementById('app').classList.remove('active')
+      document.getElementById('landing').classList.remove('hidden')
+      document.getElementById('navLogin').style.display = 'inline-block'
+      document.getElementById('navDashboard').style.display = 'none'
+      document.getElementById('navLogout').style.display = 'none'
+    }
+
+    function goHome() { if (APP.user) navigate('dashboard'); else window.scrollTo({top:0,behavior:'smooth'}) }
+    function showDashboard() { navigate('dashboard') }
+
+    function navigate(page) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'))
+      document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'))
+      document.getElementById('page-'+page).classList.add('active')
+      document.querySelector(`.menu-item[data-page="${page}"]`).classList.add('active')
+      document.getElementById('sidebar').classList.remove('open')
+      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open')
+      renderPage(page)
+    }
+
+    // ============= RENDER =============
+    function renderPage(page) {
+      const fns = {
+        dashboard: renderDashboard,
+        courses: renderCourses,
+        assignments: renderAssignments,
+        results: renderResults,
+        timetable: renderTimetable,
+        attendance: renderAttendance,
+        materials: renderMaterials,
+        quizzes: renderQuizzes,
+        forums: renderForums,
+        research: renderResearch,
+        careers: renderCareers,
+        reblibrary: renderRebLibrary,
+        admin: renderAdmin
+      }
+      if (fns[page]) fns[page]()
+    }
+
+    function renderDashboard() {
+      document.getElementById('dashStats').innerHTML = `
+        <div class="stat-card"><div class="num">${APP.courses.length}</div><div class="label">Enrolled Courses</div></div>
+        <div class="stat-card"><div class="num">${APP.assignments.filter(a=>a.status==='pending').length}</div><div class="label">Pending Assignments</div></div>
+        <div class="stat-card"><div class="num">${APP.assignments.filter(a=>a.status==='graded'||a.grade).length}</div><div class="label">Graded</div></div>
+        <div class="stat-card"><div class="num">92%</div><div class="label">Attendance</div></div>
+      `
+      document.getElementById('announcementsList').innerHTML = APP.announcements.map(a =>
+        `<div class="list-item"><div class="info"><h4>${a.title}</h4><p>${a.body}</p></div><span class="text-muted">${a.date}</span></div>`
+      ).join('')
+      document.getElementById('deadlinesList').innerHTML = APP.assignments.filter(a=>a.status==='pending').map(a =>
+        `<div class="list-item"><div class="info"><h4>${a.title}</h4><p>${a.course} — Due: ${a.due}</p></div><span class="badge badge-yellow">${Math.ceil((new Date(a.due)-new Date())/(86400000))}d left</span></div>`
+      ).join('')
+      document.getElementById('dashCourses').innerHTML = APP.courses.slice(0,4).map(c =>
+        `<div class="list-item"><div class="info"><h4>${c.code} — ${c.name}</h4><p>${c.teacher} | ${c.schedule}</p></div></div>`
+      ).join('')
+    }
+
+    function renderCourses() {
+      document.getElementById('coursesList').innerHTML = APP.courses.map(c =>
+        `<div class="card"><h3>${c.code} — ${c.name}</h3><p>👨‍🏫 ${c.teacher}</p><p>📅 ${c.schedule}</p><p>📍 ${c.room}</p><p class="mt-1"><span class="badge badge-blue">${c.credits} Credits</span></p></div>`
+      ).join('')
+    }
+
+    function renderAssignments() {
+      const activeTab = document.querySelector('.sub-tab[data-atab].active')
+      const filter = activeTab ? activeTab.dataset.atab : 'pending'
+      let items = APP.assignments
+      if (filter === 'pending') items = items.filter(a => a.status === 'pending')
+      else if (filter === 'submitted') items = items.filter(a => a.status === 'submitted')
+      else items = items.filter(a => a.status === 'graded' || a.grade)
+      document.getElementById('assignmentsList').innerHTML = items.length ? items.map(a => {
+        const badge = a.status==='pending' ? '<span class="badge badge-yellow">Pending</span>' : (a.status==='submitted' ? '<span class="badge badge-blue">Submitted</span>' : '<span class="badge badge-green">Graded</span>')
+        return `<div class="card" style="margin-bottom:0.8rem">
+          <div class="flex-between"><h3>${a.title}</h3>${badge}</div>
+          <p>📚 ${a.course} | Due: ${a.due}</p>
+          ${a.desc ? '<p class="text-muted mt-1">'+a.desc+'</p>' : ''}
+          ${a.grade ? '<p class="mt-1">Grade: <strong class="text-gold">'+a.grade+'%</strong> — '+a.feedback+'</p>' : ''}
+          ${a.status === 'pending' ? '<button class="btn btn-primary btn-sm mt-1" onclick="alert(\'Assignment submission form\')">Submit</button>' : ''}
+        </div>`
+      }).join('') : '<div class="empty-state"><div class="icon">✅</div><p>No '+filter+' assignments.</p></div>'
+    }
+
+    function switchAssignmentTab(tab) {
+      document.querySelectorAll('.sub-tab[data-atab]').forEach(t => t.classList.toggle('active', t.dataset.atab===tab))
+      renderAssignments()
+    }
+
+    function renderResults() {
+      const activeTab = document.querySelector('.sub-tab[data-rtab].active')
+      const isHistory = activeTab && activeTab.dataset.rtab === 'history'
+      if (isHistory) {
+        document.getElementById('resultsList').innerHTML = `
+          <div class="table-wrap"><table><thead><tr><th>Term</th><th>Course</th><th>Grade</th><th>Points</th></tr></thead><tbody>
+            <tr><td>2025 Term 1</td><td>MTH101</td><td>A</td><td>4.0</td></tr>
+            <tr><td>2025 Term 1</td><td>PHY102</td><td>B+</td><td>3.3</td></tr>
+            <tr><td>2025 Term 1</td><td>CHM101</td><td>A-</td><td>3.7</td></tr>
+            <tr><td>2025 Term 2</td><td>BIO101</td><td>B</td><td>3.0</td></tr>
+            <tr><td>2025 Term 2</td><td>ENG101</td><td>A</td><td>4.0</td></tr>
+            <tr><td style="font-weight:600">2025</td><td colspan="2">Cumulative GPA</td><td style="color:var(--gold);font-weight:700">3.56</td></tr>
+          </tbody></table></div>
+        `
+      } else {
+        document.getElementById('resultsList').innerHTML = `
+          <div class="grid-3" style="margin-bottom:1rem">
+            <div class="stat-card"><div class="num">3.6</div><div class="label">Current GPA</div></div>
+            <div class="stat-card"><div class="num">${APP.courses.length}</div><div class="label">Courses</div></div>
+            <div class="stat-card"><div class="num">${APP.courses.filter(c=>c.grade.startsWith('A')).length}</div><div class="label">A Grades</div></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Course</th><th>Code</th><th>Credits</th><th>Grade</th><th>Status</th></tr></thead><tbody>
+            ${APP.courses.map(c => `<tr><td>${c.name}</td><td>${c.code}</td><td>${c.credits}</td><td style="color:var(--gold);font-weight:600">${c.grade}</td><td><span class="badge badge-green">Passed</span></td></tr>`).join('')}
+          </tbody></table></div>
+        `
+      }
+    }
+
+    function switchResultTab(tab) {
+      document.querySelectorAll('.sub-tab[data-rtab]').forEach(t => t.classList.toggle('active', t.dataset.rtab===tab))
+      renderResults()
+    }
+
+    function renderTimetable() {
+      const days = ['Monday','Tuesday','Wednesday','Thursday','Friday']
+      const times = ['8:00-9:30','10:00-11:30','14:00-15:30']
+      const rows = []
+      APP.courses.forEach((c,i) => {
+        const day = days[i % 5]
+        const time = times[Math.floor(i/5) % 3]
+        rows.push(`<tr><td>${day}</td><td>${time}</td><td>${c.code} — ${c.name}</td><td>${c.teacher}</td><td>${c.room}</td></tr>`)
+      })
+      document.getElementById('timetableBody').innerHTML = rows.join('')
+    }
+
+    function renderAttendance() {
+      document.getElementById('attStats').innerHTML = `
+        <div class="stat-card"><div class="num">92%</div><div class="label">Overall</div></div>
+        <div class="stat-card"><div class="num">95%</div><div class="label">This Month</div></div>
+        <div class="stat-card"><div class="num">3</div><div class="label">Absences</div></div>
+        <div class="stat-card"><div class="num">0</div><div class="label">Unexcused</div></div>
+      `
+      const records = []
+      const statuses = ['Present','Present','Present','Present','Late','Present','Present','Present','Absent','Present','Present','Present','Present','Present','Present','Present','Late','Present','Present','Present']
+      const courses = APP.courses.slice(0,4)
+      for (let i=0; i<20; i++) {
+        const d = new Date(2026,4,20+i)
+        if (d.getDay()===0||d.getDay()===6) continue
+        records.push({ date: d.toLocaleDateString('en-US',{month:'short',day:'numeric'}), course: courses[i%courses.length].code, status: statuses[i%statuses.length] })
+      }
+      document.getElementById('attendanceBody').innerHTML = records.slice(0,15).map(r => {
+        const badge = r.status==='Present' ? 'badge-green' : (r.status==='Late' ? 'badge-yellow' : 'badge-red')
+        return `<tr><td>${r.date}</td><td>${r.course}</td><td><span class="badge ${badge}">${r.status}</span></td></tr>`
+      }).join('')
+    }
+
+    function renderMaterials() {
+      const subjects = Object.keys(APP.materials)
+      document.getElementById('materialTabs').innerHTML = subjects.map((s,i) =>
+        `<button class="sub-tab ${i===0?'active':''}" data-mtab="${s}" onclick="switchMaterialTab('${s}')">${s}</button>`
+      ).join('')
+      switchMaterialTab(subjects[0])
+    }
+
+    function switchMaterialTab(subject) {
+      document.querySelectorAll('.sub-tab[data-mtab]').forEach(t => t.classList.toggle('active', t.dataset.mtab===subject))
+      const items = APP.materials[subject] || []
+      document.getElementById('materialsList').innerHTML = items.map(m =>
+        `<div class="card"><div class="flex-between"><h3>${m.title}</h3><span style="font-size:0.8rem;cursor:pointer" onclick="alert('Downloading: ${m.file}')">⬇️</span></div><p>${m.desc}</p><p class="text-muted mt-1">${m.file}</p></div>`
+      ).join('')
+    }
+
+    function renderQuizzes() {
+      document.getElementById('quizzesList').innerHTML = APP.quizzes.map(q =>
+        `<div class="card"><h3>${q.title}</h3><p>📚 ${q.course}</p><p>❓ ${q.questions} questions | ⏱ ${q.time}</p><button class="btn btn-primary btn-sm mt-1" onclick="alert('Starting quiz: ${q.title}')">Start Quiz</button></div>`
+      ).join('')
+    }
+
+    function renderForums() {
+      document.getElementById('forumsList').innerHTML = APP.forumPosts.map(f =>
+        `<div class="card" style="margin-bottom:0.8rem"><div class="flex-between"><h3>${f.title}</h3><span class="text-muted text-sm">${f.time}</span></div><p>${f.body}</p><div class="flex-between mt-1"><span class="text-sm text-muted">By ${f.author}</span><span class="text-sm text-muted">💬 ${f.replies} replies</span></div></div>`
+      ).join('')
+    }
+
+    function postForum() {
+      const title = document.getElementById('forumTitle').value
+      const body = document.getElementById('forumBody').value
+      if (!title) return
+      APP.forumPosts.unshift({ author: APP.user?.name||'User', title, body, time:'Just now', replies:0 })
+      document.getElementById('forumTitle').value = ''
+      document.getElementById('forumBody').value = ''
+      renderForums()
+    }
+
+    function renderResearch() {
+      const activeTab = document.querySelector('.sub-tab[data-rtab].active')
+      const filter = activeTab ? activeTab.dataset.rtab : 'pub'
+      const map = { pub:'Publication', thesis:'Thesis', projects:'Project' }
+      const items = APP.research.filter(r => r.type === map[filter])
+      document.getElementById('researchList').innerHTML = items.length ? items.map(r =>
+        `<div class="research-card"><h4>${r.title}</h4><div class="meta">${r.author} | ${r.year}</div><p>${r.abstract}</p></div>`
+      ).join('') : '<div class="empty-state"><div class="icon">📄</div><p>No '+filter+' found.</p></div>'
+    }
+
+    function switchResearchTab(tab) {
+      document.querySelectorAll('.sub-tab[data-rtab]').forEach(t => t.classList.toggle('active', t.dataset.rtab===tab))
+      renderResearch()
+    }
+
+    function showResearchModal() { document.getElementById('researchModal').classList.add('active') }
+    function closeResearchModal() { document.getElementById('researchModal').classList.remove('active') }
+
+    function submitResearch(e) {
+      e.preventDefault()
+      APP.research.push({
+        type: document.getElementById('resType').value,
+        title: document.getElementById('resTitle').value,
+        author: document.getElementById('resAuthor').value,
+        abstract: document.getElementById('resAbstract').value,
+        year: new Date().getFullYear()
+      })
+      closeResearchModal()
+      e.target.reset()
+      renderResearch()
+    }
+
+    function renderCareers() {
+      document.getElementById('careersList').innerHTML = APP.careers.map(j =>
+        `<div class="card"><div class="flex-between"><h3>${j.title}</h3><span class="badge badge-blue">${j.type}</span></div><p>🏢 ${j.company}</p><p>📍 ${j.location}</p><p class="text-muted mt-1">${j.desc}</p><button class="btn btn-primary btn-sm mt-1" onclick="alert('Application submitted for: ${j.title}')">Apply Now</button></div>`
+      ).join('')
+    }
+
+    function renderAdmin() {
+      document.getElementById('adminCards').innerHTML = `
+        <div class="card" onclick="alert('Fee payment portal')" style="cursor:pointer"><h3>💰 Fee Payments</h3><p>Pay tuition, apply for scholarships, view payment history.</p></div>
+        <div class="card" onclick="alert('Library portal')" style="cursor:pointer"><h3>📚 Library</h3><p>Search books, reserve materials, check borrowing history.</p></div>
+        <div class="card" onclick="alert('Document requests')" style="cursor:pointer"><h3>📄 Document Requests</h3><p>Request transcripts, certificates, and recommendation letters.</p></div>
+        <div class="card" onclick="alert('Scholarships portal')" style="cursor:pointer"><h3>🎓 Scholarships</h3><p>View available scholarships and application status.</p></div>
+        <div class="card" onclick="alert('Admissions portal')" style="cursor:pointer"><h3>📋 Admissions</h3><p>Apply for new enrollment or check admission status.</p></div>
+        <div class="card" onclick="alert('Digital certificates')" style="cursor:pointer"><h3>🏅 Digital Certificates</h3><p>Download verified digital certificates and badges.</p></div>
+      `
+    }
+
+    // ============= REB LIBRARY =============
+    const REB_BOOKS = {
+      'P1': [
+        { title:'Mathematics P1 Pupil\'s Book', subject:'Math', file:'https://elearning.reb.rw/pluginfile.php/15564/mod_resource/content/1/Maths%20P6.pdf', type:'PB' },
+        { title:'English P1 Pupil\'s Book', subject:'English', file:'https://elearning.reb.rw/pluginfile.php/15564/mod_resource/content/1/Maths%20P6.pdf', type:'PB' },
+        { title:'Kinyarwanda P1 Pupil\'s Book', subject:'Kinyarwanda', file:'', type:'PB' },
+        { title:'Science and Technology P1', subject:'Science', file:'', type:'PB' },
+        { title:'Social Studies P1', subject:'Social Studies', file:'', type:'PB' },
+        { title:'Mathematics P1 Teacher\'s Guide', subject:'Math', file:'', type:'TG' },
+        { title:'English P1 Teacher\'s Guide', subject:'English', file:'', type:'TG' }
+      ],
+      'P2': [
+        { title:'Mathematics P2 Pupil\'s Book', subject:'Math', file:'https://elearning.reb.rw/pluginfile.php/15564/mod_resource/content/1/Maths%20P6.pdf', type:'PB' },
+        { title:'English P2 Pupil\'s Book', subject:'English', file:'', type:'PB' },
+        { title:'Kinyarwanda P2 Pupil\'s Book', subject:'Kinyarwanda', file:'', type:'PB' },
+        { title:'Science and Technology P2', subject:'Science', file:'', type:'PB' },
+        { title:'Social Studies P2', subject:'Social Studies', file:'', type:'PB' },
+        { title:'Mathematics P2 Teacher\'s Guide', subject:'Math', file:'', type:'TG' }
+      ],
+      'P3': [
+        { title:'Mathematics P3 Pupil\'s Book', subject:'Math', file:'', type:'PB' },
+        { title:'English P3 Pupil\'s Book', subject:'English', file:'', type:'PB' },
+        { title:'Kinyarwanda P3 Pupil\'s Book', subject:'Kinyarwanda', file:'', type:'PB' },
+        { title:'Science and Technology P3', subject:'Science', file:'', type:'PB' },
+        { title:'Social Studies P3', subject:'Social Studies', file:'', type:'PB' },
+        { title:'French P3 Pupil\'s Book', subject:'French', file:'', type:'PB' }
+      ],
+      'P4': [
+        { title:'Mathematics P4 Pupil\'s Book', subject:'Math', file:'', type:'PB' },
+        { title:'English P4 Pupil\'s Book', subject:'English', file:'', type:'PB' },
+        { title:'Kinyarwanda P4 Pupil\'s Book', subject:'Kinyarwanda', file:'', type:'PB' },
+        { title:'Science and Technology P4', subject:'Science', file:'', type:'PB' },
+        { title:'Social Studies P4', subject:'Social Studies', file:'', type:'PB' },
+        { title:'Mathematics P4 Teacher\'s Guide', subject:'Math', file:'', type:'TG' }
+      ],
+      'P5': [
+        { title:'Mathematics P5 Pupil\'s Book', subject:'Math', file:'', type:'PB' },
+        { title:'English P5 Pupil\'s Book', subject:'English', file:'', type:'PB' },
+        { title:'Kinyarwanda P5 Pupil\'s Book', subject:'Kinyarwanda', file:'', type:'PB' },
+        { title:'Science and Technology P5', subject:'Science', file:'', type:'PB' },
+        { title:'Social Studies P5', subject:'Social Studies', file:'', type:'PB' },
+        { title:'French P5 Pupil\'s Book', subject:'French', file:'', type:'PB' }
+      ],
+      'P6': [
+        { title:'Mathematics P6 Pupil\'s Book', subject:'Math', file:'https://elearning.reb.rw/pluginfile.php/15564/mod_resource/content/1/Maths%20P6.pdf', type:'PB' },
+        { title:'English P6 Pupil\'s Book', subject:'English', file:'', type:'PB' },
+        { title:'Kinyarwanda P6 Pupil\'s Book', subject:'Kinyarwanda', file:'', type:'PB' },
+        { title:'Science and Technology P6', subject:'Science', file:'', type:'PB' },
+        { title:'Social Studies P6', subject:'Social Studies', file:'', type:'PB' },
+        { title:'Mathematics P6 Teacher\'s Guide', subject:'Math', file:'', type:'TG' }
+      ],
+      'S1': [
+        { title:'Mathematics S1 Student Book', subject:'Math', file:'', type:'SB' },
+        { title:'English S1 Student Book', subject:'English', file:'', type:'SB' },
+        { title:'Biology S1 Student Book', subject:'Biology', file:'', type:'SB' },
+        { title:'Chemistry S1 Student Book', subject:'Chemistry', file:'', type:'SB' },
+        { title:'Physics S1 Student Book', subject:'Physics', file:'', type:'SB' },
+        { title:'Geography S1 Student Book', subject:'Geography', file:'', type:'SB' },
+        { title:'History & Citizenship S1', subject:'History', file:'', type:'SB' },
+        { title:'ICT S1 Student Book', subject:'ICT', file:'', type:'SB' },
+        { title:'Entrepreneurship S1', subject:'Entrepreneurship', file:'', type:'SB' },
+        { title:'Kinyarwanda S1 Student Book', subject:'Kinyarwanda', file:'', type:'SB' },
+        { title:'French S1 Student Book', subject:'French', file:'', type:'SB' },
+        { title:'Kiswahili S1 Student Book', subject:'Kiswahili', file:'', type:'SB' },
+        { title:'Mathematics S1 Teacher Guide', subject:'Math', file:'', type:'TG' },
+        { title:'Biology S1 Teacher Guide', subject:'Biology', file:'', type:'TG' }
+      ],
+      'S2': [
+        { title:'Mathematics S2 Student Book', subject:'Math', file:'', type:'SB' },
+        { title:'English S2 Student Book', subject:'English', file:'', type:'SB' },
+        { title:'Biology S2 Student Book', subject:'Biology', file:'', type:'SB' },
+        { title:'Chemistry S2 Student Book', subject:'Chemistry', file:'', type:'SB' },
+        { title:'Physics S2 Student Book', subject:'Physics', file:'', type:'SB' },
+        { title:'Geography S2 Student Book', subject:'Geography', file:'', type:'SB' },
+        { title:'History & Citizenship S2', subject:'History', file:'', type:'SB' },
+        { title:'ICT S2 Student Book', subject:'ICT', file:'', type:'SB' },
+        { title:'Entrepreneurship S2', subject:'Entrepreneurship', file:'', type:'SB' },
+        { title:'Kinyarwanda S2 Student Book', subject:'Kinyarwanda', file:'', type:'SB' },
+        { title:'French S2 Student Book', subject:'French', file:'', type:'SB' },
+        { title:'Kiswahili S2 Student Book', subject:'Kiswahili', file:'', type:'SB' },
+        { title:'Literature in English S2', subject:'Literature', file:'', type:'SB' },
+        { title:'Agriculture S2 Student Book', subject:'Agriculture', file:'', type:'SB' },
+        { title:'Religion & Ethics S2', subject:'Religion', file:'', type:'SB' },
+        { title:'Fine Arts & Crafts S2', subject:'Arts', file:'', type:'SB' },
+        { title:'Home Science S2', subject:'Home Science', file:'', type:'SB' },
+        { title:'Music S2 Student Book', subject:'Music', file:'', type:'SB' },
+        { title:'Physical Education S2', subject:'PE', file:'', type:'SB' }
+      ],
+      'S3': [
+        { title:'Mathematics S3 Student Book', subject:'Math', file:'', type:'SB' },
+        { title:'English S3 Student Book', subject:'English', file:'', type:'SB' },
+        { title:'Biology S3 Student Book', subject:'Biology', file:'', type:'SB' },
+        { title:'Chemistry S3 Student Book', subject:'Chemistry', file:'', type:'SB' },
+        { title:'Physics S3 Student Book', subject:'Physics', file:'', type:'SB' },
+        { title:'Geography S3 Student Book', subject:'Geography', file:'', type:'SB' },
+        { title:'History & Citizenship S3', subject:'History', file:'', type:'SB' },
+        { title:'ICT S3 Student Book', subject:'ICT', file:'', type:'SB' },
+        { title:'Entrepreneurship S3', subject:'Entrepreneurship', file:'', type:'SB' },
+        { title:'Kinyarwanda S3 Student Book', subject:'Kinyarwanda', file:'', type:'SB' }
+      ],
+      'S4': [
+        { title:'Mathematics S4 Student Book', subject:'Math', file:'', type:'SB' },
+        { title:'English S4 Student Book', subject:'English', file:'', type:'SB' },
+        { title:'Biology S4 Student Book', subject:'Biology', file:'https://elearning.reb.rw/pluginfile.php/15564/mod_resource/content/1/Maths%20P6.pdf', type:'SB' },
+        { title:'Chemistry S4 Student Book', subject:'Chemistry', file:'https://elearning.reb.rw/pluginfile.php/35940/mod_resource/content/1/Chemistry%20S4%20SB.pdf', type:'SB' },
+        { title:'Physics S4 Student Book', subject:'Physics', file:'', type:'SB' },
+        { title:'Geography S4 Student Book', subject:'Geography', file:'', type:'SB' },
+        { title:'History S4 Student Book', subject:'History', file:'', type:'SB' },
+        { title:'ICT S4 Student Book', subject:'ICT', file:'', type:'SB' },
+        { title:'Entrepreneurship S4', subject:'Entrepreneurship', file:'https://elearning.reb.rw/course/view.php?id=1270', type:'SB' }
+      ],
+      'S5': [
+        { title:'Advanced Mathematics S5', subject:'Advanced Math', file:'', type:'SB' },
+        { title:'Biology S5 Student Book', subject:'Biology', file:'', type:'SB' },
+        { title:'Chemistry S5 Student Book', subject:'Chemistry', file:'', type:'SB' },
+        { title:'Physics S5 Student Book', subject:'Physics', file:'', type:'SB' },
+        { title:'Geography S5 Student Book', subject:'Geography', file:'https://elearning.reb.rw/pluginfile.php/11819/mod_resource/content/1/Geography%20S5%20SB.pdf', type:'SB' },
+        { title:'Computer Science S5', subject:'Computer Science', file:'', type:'SB' },
+        { title:'Economics S5 Student Book', subject:'Economics', file:'', type:'SB' },
+        { title:'Literature S5 Student Book', subject:'Literature', file:'', type:'SB' }
+      ],
+      'S6': [
+        { title:'Advanced Mathematics S6', subject:'Advanced Math', file:'', type:'SB' },
+        { title:'Biology S6 Student Book', subject:'Biology', file:'', type:'SB' },
+        { title:'Chemistry S6 Student Book', subject:'Chemistry', file:'', type:'SB' },
+        { title:'Physics S6 Student Book', subject:'Physics', file:'', type:'SB' },
+        { title:'Geography S6 Student Book', subject:'Geography', file:'', type:'SB' },
+        { title:'Computer Science S6', subject:'Computer Science', file:'', type:'SB' },
+        { title:'Economics S6 Student Book', subject:'Economics', file:'', type:'SB' }
+      ]
+    }
+
+    const subjectIcons = { 'Math':'📐','English':'📖','Kinyarwanda':'📝','Science':'🔬','Social Studies':'🌍','French':'🥖','Biology':'🧬','Chemistry':'⚗️','Physics':'⚡','Geography':'🗺️','History':'📜','ICT':'💻','Entrepreneurship':'💡','Kiswahili':'🌐','Literature':'📚','Agriculture':'🌱','Religion':'🕊️','Arts':'🎨','Home Science':'🏠','Music':'🎵','PE':'🏃','Advanced Math':'📊','Computer Science':'🖥️','Economics':'💰','Other':'📄' }
+
+    let currentLevel = 'S1'
+
+    function renderRebLibrary() {
+      const levels = Object.keys(REB_BOOKS)
+      document.getElementById('levelTabs').innerHTML = levels.map(l =>
+        `<button class="level-tab ${l===currentLevel?'active':''}" onclick="switchLevel('${l}')">${l}</button>`
+      ).join('')
+      renderBooksForLevel(currentLevel)
+    }
+
+    function switchLevel(level) {
+      currentLevel = level
+      document.querySelectorAll('.level-tab').forEach(t => t.classList.toggle('active', t.textContent===level))
+      renderBooksForLevel(level)
+    }
+
+    function renderBooksForLevel(level) {
+      const search = (document.getElementById('rebSearch')?.value || '').toLowerCase()
+      let books = REB_BOOKS[level] || []
+      if (search) books = books.filter(b => b.title.toLowerCase().includes(search) || b.subject.toLowerCase().includes(search))
+      const container = document.getElementById('rebBooksList')
+      if (!container) return
+      container.innerHTML = books.length ? books.map(b => {
+        const icon = subjectIcons[b.subject] || '📄'
+        const typeLabel = b.type==='PB'||b.type==='SB' ? 'Student Book' : 'Teacher Guide'
+        return `<div class="book-card">
+          <div class="book-cover">${icon}</div>
+          <h4>${b.title}</h4>
+          <div class="meta">${level} — ${typeLabel}</div>
+          <div class="actions">
+            <button class="btn btn-primary btn-sm" onclick="openPdfViewer('${encodeURIComponent(b.title)}','${b.file||''}')" ${!b.file?'disabled':''}>📖 Read</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadBook('${encodeURIComponent(b.title)}','${b.file||''}')" ${!b.file?'disabled':''}>⬇ Download</button>
+          </div>
+        </div>`
+      }).join('') : '<div class="empty-state"><div class="icon">📚</div><p>No books found for this search.</p></div>'
+    }
+
+    function filterRebBooks() { renderBooksForLevel(currentLevel) }
+
+    function openPdfViewer(title, url) {
+      if (!url) { alert('PDF URL not available. Visit elearning.reb.rw to find this book.'); return }
+      document.getElementById('pdfTitle').textContent = decodeURIComponent(title)
+      document.getElementById('pdfFrame').src = url
+      document.getElementById('pdfDownloadBtn').onclick = () => downloadBook(title, url)
+      document.getElementById('pdfViewer').classList.add('active')
+    }
+
+    function closePdfViewer() {
+      document.getElementById('pdfViewer').classList.remove('active')
+      document.getElementById('pdfFrame').src = ''
+    }
+
+    function downloadBook(title, url) {
+      if (!url) { alert('PDF URL not available. Visit elearning.reb.rw'); return }
+      const a = document.createElement('a')
+      a.href = url
+      a.download = decodeURIComponent(title)+'.pdf'
+      a.target = '_blank'
+      a.click()
+    }
+
+    // ============= AI ASSISTANT =============
+    const aiResponses = {
+      'hello': 'Hello! How can I help you with your school work today?',
+      'hi': 'Hi there! Ask me about courses, assignments, or school info.',
+      'courses': 'You are enrolled in '+APP.courses.length+' courses including Mathematics, Physics, Chemistry, Biology, English, ICT, Geography, and Economics.',
+      'assignments': `You have ${APP.assignments.filter(a=>a.status==='pending').length} pending assignments. Check the Assignments page for details.`,
+      'results': 'Your current GPA is 3.56. You have '+APP.courses.filter(c=>c.grade.startsWith('A')).length+' A grades. Check the Results page.',
+      'timetable': 'Your schedule is Monday-Friday. Check the Timetable page for the full weekly schedule.',
+      'attendance': 'Your overall attendance is 92%. Great job! Only 3 absences this term.',
+      'fee': 'Contact the administration office for fee payment inquiries or use the Administration page.',
+      'library': 'The library is open 7AM-8PM during exam period. Check the Administration page for library services.',
+      'research': 'ASPADE has published '+APP.research.length+' research works. Visit the Research Hub to explore.',
+      'career': 'There are '+APP.careers.length+' opportunities available. Check the Career Portal.',
+      'default': 'I can help with: courses, assignments, results, timetable, attendance, fees, library, research, and careers. What would you like to know?'
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput')
+      const msg = input.value.trim().toLowerCase()
+      if (!msg) return
+      input.value = ''
+      const box = document.getElementById('chatBox')
+      box.innerHTML += `<div class="chat-msg user">${msg}</div>`
+      let reply = aiResponses.default
+      for (const [key, val] of Object.entries(aiResponses)) {
+        if (key !== 'default' && msg.includes(key)) { reply = val; break }
+      }
+      setTimeout(() => {
+        box.innerHTML += `<div class="chat-msg bot">${reply}</div>`
+        box.scrollTop = box.scrollHeight
+      }, 400)
+      box.scrollTop = box.scrollHeight
+    }
+
+    // ============= MOBILE SIDEBAR =============
+    document.addEventListener('click', function(e) {
+      const sidebar = document.getElementById('sidebar')
+      const toggle = document.querySelector('.menu-toggle')
+      if (window.innerWidth <= 768 && sidebar && !sidebar.contains(e.target) && !toggle?.contains(e.target)) {
+        sidebar.classList.remove('open')
+      }
+    })
+
+    // Add hamburger to nav for mobile sidebar
+    document.querySelector('nav .container').insertAdjacentHTML('beforeend', '<button class="menu-toggle" onclick="document.getElementById(\'sidebar\').classList.toggle(\'open\')">☰</button>')
+  </script>
+</body>
 </html>
